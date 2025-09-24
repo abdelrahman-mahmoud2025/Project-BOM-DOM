@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمثلة JS متكاملة | DOM & BOM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>أمثلة JavaScript متكاملة</h1>
+        <nav class="tab-nav">
+            <button class="tab-link active" onclick="openTab(event, 'DOM')">DOM</button>
+            <button class="tab-link" onclick="openTab(event, 'BOM')">BOM</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- DOM Content -->
+        <div id="DOM" class="tab-content" style="display: block;">
+            <div class="card-container">
+                <!-- Copied from DOM.html -->
+                <div class="card">
+                    <h2>تغيير المحتوى</h2>
+                    <p id="myParagraph">أهلاً بك في عالم الـ DOM!</p>
+                    <button onclick="changeContent()">تغيير المحتوى</button>
+                    <button class="secondary" onclick="backchange()">إرجاع المحتوى</button>
+                </div>
+
+                <div class="card">
+                    <h2>إضافة وحذف عناصر</h2>
+                    <ol id="myList">
+                        <li>عنصر 1</li>
+                        <li>عنصر 2</li>
+                    </ol>
+                    <button onclick="addItem()">إضافة عنصر</button>
+                </div>
+                
+                <div class="card">
+                    <h2>التفاعل مع المدخلات</h2>
+                    <input type="text" id="myInput" placeholder="اكتب شيئاً هنا...">
+                    <p>النص المكتوب: <span id="output"></span></p>
+                </div>
+
+
+                <div class="card">
+                    <h2>التعامل مع النماذج (Forms)</h2>
+                    <form id="myForm">
+                        <input type="text" id="nameInput" placeholder="أدخل اسمك">
+                        <button type="button" onclick="submitForm()">إرسال</button>
+                    </form>
+                    <p id="formOutput"></p>
+                </div>
+
+                
+                <div class="card">
+                    <h2>إنشاء عناصر متعددة</h2>
+                    <button onclick="createElements()">إنشاء 20 فقرة</button>
+                    <div id="container"></div>
+                </div>
+
+
+                <div class="card">
+                    <h2>تغيير الأنماط (Styling)</h2>
+                    <p id="styleParagraph">هذه الفقرة لتغيير استايلها.</p>
+                    <button onclick="changeStyle()">تغيير الستايل</button>
+                    <button class="secondary" onclick="resetStyle()">إعادة الستايل</button>
+                </div>
+                <div class="card">
+                    <h2>تبديل الكلاس (Toggle Class)</h2>
+                    <p id="toggleClassParagraph">اضغط لتبديل التظليل.</p>
+                    <button onclick="toggleClass()">تبديل التظليل</button>
+                </div>
+                <div class="card">
+                    <h2>أحداث الماوس</h2>
+                    <div id="mouseEventBox" style="padding: 20px; border: 2px dashed var(--secondary-color); border-radius: 8px; cursor: pointer;">مرر الماوس فوقي!</div>
+                </div>
+                <div class="card">
+                    <h2>التعامل مع الـ Attributes</h2>
+                    <p id="attributeParagraph" data-info="معلومة أولية">هذه الفقرة لها data-attribute.</p>
+                    <button onclick="getAttribute()">عرض الـ Attribute</button>
+                    <button onclick="setAttribute()">تغيير الـ Attribute</button>
+                    <p id="attributeOutput"></p>
+                </div>
+                <div class="card">
+                    <h2>التنقل في الـ DOM</h2>
+                    <div id="traversal-container">
+                        <p id="child1">ابن 1</p>
+                        <p id="child2">ابن 2 (الهدف)</p>
+                        <p id="child3">ابن 3</p>
+                    </div>
+                    <button onclick="highlightParent()">ظلل الأب</button>
+                    <button onclick="highlightSiblings()">ظلل الإخوة</button>
+                </div>
+                <div class="card">
+                    <h2>إنشاء وحذف عناصر متقدمة</h2>
+                    <button onclick="createAdvancedElement()">إنشاء عنصر متقدم</button>
+                    <div id="newElementsContainer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOM Content -->
+        <div id="BOM" class="tab-content">
+            <div class="card-container">
+                <!-- Copied from BOM.html -->
+                <div class="card" style="grid-column: 1 / -1;">
+                    <h2>ساعة ديجيتال</h2>
+                    <div id="clock">00:00:00</div>
+                </div>
+                <div class="card">
+                    <h2>معلومات الشاشة</h2>
+                    <div id="screen-info-container"></div>
+                </div>
+                <div class="card">
+                    <h2>معلومات المتصفح</h2>
+                    <div id="navigator-info-container"></div>
+                </div>
+                <div class="card">
+                    <h2>التحكم بالنافذة (Window)</h2>
+                    <button onclick="openNewWindow()">افتح نافذة جديدة</button>
+                    <button onclick="closeCurrentWindow()">اغلق هذه النافذة</button>
+                    <button onclick="resizeWindow()">غير حجم النافذة</button>
+                </div>
+                <div class="card">
+                    <h2>التحكم بالرابط (Location)</h2>
+                    <p id="location-info"></p>
+                    <button onclick="reloadPage()">إعادة تحميل الصفحة</button>
+                    <button onclick="redirectToGoogle()">الذهاب إلى جوجل</button>
+                </div>
+                <div class="card">
+                    <h2>سجل التصفح (History)</h2>
+                    <button onclick="goBack()">ارجع للخلف</button>
+                    <button onclick="goForward()">اذهب للأمام</button>
+                </div>
+                <div class="card">
+                    <h2>النوافذ المنبثقة (Popups)</h2>
+                    <button onclick="showSimpleAlert()">عرض تنبيه (Alert)</button>
+                    <button onclick="showConfirmBox()">عرض صندوق تأكيد (Confirm)</button>
+                    <button onclick="showPromptBox()">عرض صندوق إدخال (Prompt)</button>
+                    <p id="popup-output"></p>
+                </div>
+                <div class="card">
+                    <h2>الأحداث المؤقتة (Timing Events)</h2>
+                    <button onclick="delayedMessage()">اعرض رسالة بعد 3 ثواني</button>
+                    <p id="timed-message"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

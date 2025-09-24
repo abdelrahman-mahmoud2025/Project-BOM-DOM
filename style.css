@@ -1,0 +1,218 @@
+:root {
+    --dom-primary: #007bff;
+    --dom-primary-hover: #0056b3;
+    --bom-primary: #17a2b8;
+    --bom-primary-hover: #117a8b;
+    --secondary-color: #6c757d;
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main-header {
+    background: var(--card-background);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.main-header h1 {
+    margin: 0;
+    color: var(--secondary-color);
+}
+
+.tab-nav {
+    margin-top: 15px;
+}
+
+.tab-link {
+    border: none;
+    background: none;
+    padding: 10px 25px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: 'Cairo', sans-serif;
+    color: var(--secondary-color);
+    transition: color 0.3s, border-bottom 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-link.active {
+    font-weight: bold;
+}
+
+#DOM .tab-link.active {
+    color: var(--dom-primary);
+    border-bottom-color: var(--dom-primary);
+}
+
+#BOM .tab-link.active {
+    color: var(--bom-primary);
+    border-bottom-color: var(--bom-primary);
+}
+
+main {
+    padding: 20px;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+p, li {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Cairo', sans-serif;
+    margin: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button.secondary {
+    background-color: var(--secondary-color);
+}
+
+button.secondary:hover {
+    background-color: #5a6268;
+}
+
+input[type="text"] {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* --- DOM Specific Styles --- */
+#DOM .card h2, #DOM .main-title {
+    color: var(--dom-primary);
+}
+#DOM button {
+    background-color: var(--dom-primary);
+}
+#DOM button:hover {
+    background-color: var(--dom-primary-hover);
+}
+
+/* --- BOM Specific Styles --- */
+#BOM .card h2, #BOM .main-title {
+    color: var(--bom-primary);
+}
+#BOM button {
+    background-color: var(--bom-primary);
+}
+#BOM button:hover {
+    background-color: var(--bom-primary-hover);
+}
+#clock {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    color: var(--bom-primary);
+    text-shadow: 0 0 5px rgba(23, 162, 184, 0.5);
+    margin: 10px 0;
+}
+
+/* Other specific styles from previous files */
+ol {
+    padding-right: 20px;
+}
+#container, #newElementsContainer {
+    background-color: #f1f1f1;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 50px;
+    margin-top: 15px;
+}
+#traversal-container {
+    background-color: #e9ecef;
+    padding: 15px;
+    border-radius: 8px;
+}
+.highlight {
+    background-color: #ffc107;
+    color: black;
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 5px;
+}
+.styled {
+    color: #dc3545;
+    font-size: 22px;
+    border: 2px solid #dc3545;
+    padding: 10px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+.advanced-element {
+    background: white;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border-left: 5px solid var(--dom-primary);
+}
+.info-item {
+    background-color: #e9ecef;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    text-align: right;
+}
+.info-item strong {
+    color: var(--bom-primary);
+}
